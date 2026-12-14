@@ -7,3 +7,8 @@ The Huge Beast was killed on 12/14 21:30 GMT+3. Expected respawn 12/14 22:30 GMT
   Alphaleus(Альфа)
 ================================================================
 Alphaleus(Альфа) was killed on 12/14 05:23 GMT+3. Waiting for a return announcement to measure the respawn interval.
+
+================================================================
+  Крылатый воин
+================================================================
+Крылатый воин returned on 12/14 21:59 GMT+3 at 440 752.
