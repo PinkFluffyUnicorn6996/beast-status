@@ -2,13 +2,3 @@
   Beast
 ================================================================
 The Huge Beast was killed on 12/14 15:50 GMT+3. Expected respawn 12/14 16:50 GMT+3.
-
-================================================================
-  Альфа
-================================================================
-Альфа was killed on 12/14 05:23 GMT+3. Waiting for a return announcement to measure the respawn interval.
-
-================================================================
-  Alphaleus
-================================================================
-Alphaleus was killed on 12/14 05:23 GMT+3. Waiting for a return announcement to measure the respawn interval.
