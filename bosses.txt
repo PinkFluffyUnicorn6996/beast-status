@@ -16,4 +16,4 @@ Alphaleus(Альфа) was killed on 12/14 05:23 GMT+3. Waiting for a return anno
 ================================================================
   Dipter
 ================================================================
-Dipter returned on 12/14 21:59 GMT+3 at 440 752.
+Dipter was killed on 12/14 22:01 GMT+3. Waiting for a return announcement to measure the respawn interval.
