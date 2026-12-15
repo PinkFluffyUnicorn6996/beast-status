@@ -32,3 +32,8 @@ Shadow Doll(Тень умершего) was killed on 12/15 11:58:21 GMT+3. Waiti
   Sonic Oppressor(Обеан) at 553 438
 ================================================================
 Sonic Oppressor(Обеан) was killed on 12/15 23:17:00 GMT+3. Waiting for a return announcement to measure the respawn interval.
+
+================================================================
+  Стальной меч at 488 571
+================================================================
+Стальной меч: no kills recorded yet.
