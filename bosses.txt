@@ -9,26 +9,11 @@ The Huge Beast was killed on 12/15 06:17 GMT+3. Expected respawn 12/15 07:17 GMT
 Alphaleus(Альфа) was killed on 12/14 05:23 GMT+3. Waiting for a return announcement to measure the respawn interval.
 
 ================================================================
-  Крылатый воин
-================================================================
-Крылатый воин was killed on 12/14 22:01 GMT+3. Waiting for a return announcement to measure the respawn interval.
-
-================================================================
-  Dipter
-================================================================
-Dipter was killed on 12/14 22:01 GMT+3. Waiting for a return announcement to measure the respawn interval.
-
-================================================================
-  Загадка
-================================================================
-Загадка was killed on 12/15 06:32 GMT+3. Waiting for a return announcement to measure the respawn interval.
-
-================================================================
-  Mystery
-================================================================
-Mystery returned on 12/15 06:27 GMT+3 at 320 953.
-
-================================================================
   Dipter(Крылатый воин)
 ================================================================
 Dipter(Крылатый воин) was killed on 12/14 22:01 GMT+3. Waiting for a return announcement to measure the respawn interval.
+
+================================================================
+  Mystery of Antiquity (Загадка) at 320 953
+================================================================
+Mystery of Antiquity (Загадка) was killed on 12/15 06:32 GMT+3. Waiting for a return announcement to measure the respawn interval.
