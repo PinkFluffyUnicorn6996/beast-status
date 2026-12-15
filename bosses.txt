@@ -1,49 +1,34 @@
 ================================================================
   Beast
 ================================================================
-The Huge Beast was seen alive on 12/15 22:44 GMT+3. Last recorded kill 12/15 21:43 GMT+3.
+The Huge Beast was seen alive on 12/15 22:44:14 GMT+3. Last recorded kill 12/15 21:43:56 GMT+3.
 
 ================================================================
   Alphaleus(Альфа)
 ================================================================
-Alphaleus(Альфа) was killed on 12/14 05:23 GMT+3. Waiting for a return announcement to measure the respawn interval.
+Alphaleus(Альфа) was killed on 12/14 05:23:00 GMT+3. Waiting for a return announcement to measure the respawn interval.
 
 ================================================================
   Dipter(Крылатый воин) at 440 752
 ================================================================
-Dipter(Крылатый воин) was killed on 12/14 22:01 GMT+3. Waiting for a return announcement to measure the respawn interval.
+Dipter(Крылатый воин) was killed on 12/14 22:01:22 GMT+3. Waiting for a return announcement to measure the respawn interval.
 
 ================================================================
   Mystery of Antiquity (Загадка) at 320 953
 ================================================================
-Mystery of Antiquity (Загадка) was killed on 12/15 06:32 GMT+3. Waiting for a return announcement to measure the respawn interval.
+Mystery of Antiquity (Загадка) was killed on 12/15 06:32:52 GMT+3. Waiting for a return announcement to measure the respawn interval.
 
 ================================================================
-  Дух вдовы at 260 823
+  Harpy Wraith(Дух вдовы) at 260 823
 ================================================================
-Дух вдовы was killed on 12/15 10:17 GMT+3. Waiting for a return announcement to measure the respawn interval.
+Harpy Wraith(Дух вдовы) was killed on 12/15 10:17:31 GMT+3. Waiting for a return announcement to measure the respawn interval.
 
 ================================================================
-  Harpy Wraith at 260 823
+  Shadow Doll(Тень умершего) at 661 524
 ================================================================
-Harpy Wraith was killed on 12/15 10:17 GMT+3. Waiting for a return announcement to measure the respawn interval.
+Shadow Doll(Тень умершего) was killed on 12/15 11:58:21 GMT+3. Waiting for a return announcement to measure the respawn interval.
 
 ================================================================
-  Тень умершего at 661 524
+  Sonic Oppressor(Обеан) at 553 438
 ================================================================
-Тень умершего was killed on 12/15 11:58 GMT+3. Waiting for a return announcement to measure the respawn interval.
-
-================================================================
-  Shadow Doll at 661 524
-================================================================
-Shadow Doll was killed on 12/15 11:58 GMT+3. Waiting for a return announcement to measure the respawn interval.
-
-================================================================
-  Обеан at 553 438
-================================================================
-Обеан was killed on 12/15 23:17 GMT+3. Waiting for a return announcement to measure the respawn interval.
-
-================================================================
-  Sonic Oppressor at 553 438
-================================================================
-Sonic Oppressor was killed on 12/15 23:17 GMT+3. Waiting for a return announcement to measure the respawn interval.
+Sonic Oppressor(Обеан) was killed on 12/15 23:17:00 GMT+3. Waiting for a return announcement to measure the respawn interval.
