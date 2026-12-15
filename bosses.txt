@@ -17,3 +17,8 @@ Dipter(Крылатый воин) was killed on 12/14 22:01 GMT+3. Waiting for a
   Mystery of Antiquity (Загадка) at 320 953
 ================================================================
 Mystery of Antiquity (Загадка) was killed on 12/15 06:32 GMT+3. Waiting for a return announcement to measure the respawn interval.
+
+================================================================
+  Дух вдовы at 260 823
+================================================================
+Дух вдовы: no kills recorded yet.
