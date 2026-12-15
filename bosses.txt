@@ -21,7 +21,7 @@ Dipter was killed on 12/14 22:01 GMT+3. Waiting for a return announcement to mea
 ================================================================
   Загадка
 ================================================================
-Загадка returned on 12/15 06:27 GMT+3 at 320 953.
+Загадка was killed on 12/15 06:32 GMT+3. Waiting for a return announcement to measure the respawn interval.
 
 ================================================================
   Mystery
