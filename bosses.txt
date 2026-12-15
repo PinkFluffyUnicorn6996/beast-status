@@ -31,7 +31,7 @@ Harpy Wraith was killed on 12/15 10:17 GMT+3. Waiting for a return announcement 
 ================================================================
   Тень умершего at 661 524
 ================================================================
-Тень умершего: no kills recorded yet.
+Тень умершего was killed on 12/15 11:58 GMT+3. Waiting for a return announcement to measure the respawn interval.
 
 ================================================================
   Shadow Doll at 661 524
