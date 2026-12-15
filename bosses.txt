@@ -24,6 +24,11 @@ Dipter was killed on 12/14 22:01 GMT+3. Waiting for a return announcement to mea
 Загадка returned on 12/15 06:27 GMT+3 at 320 953.
 
 ================================================================
+  Mystery
+================================================================
+Mystery returned on 12/15 06:27 GMT+3 at 320 953.
+
+================================================================
   Dipter(Крылатый воин)
 ================================================================
 Dipter(Крылатый воин) was killed on 12/14 22:01 GMT+3. Waiting for a return announcement to measure the respawn interval.
