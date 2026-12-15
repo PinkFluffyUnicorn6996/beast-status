@@ -36,4 +36,4 @@ Harpy Wraith was killed on 12/15 10:17 GMT+3. Waiting for a return announcement 
 ================================================================
   Shadow Doll at 661 524
 ================================================================
-Shadow Doll: no kills recorded yet.
+Shadow Doll was killed on 12/15 11:58 GMT+3. Waiting for a return announcement to measure the respawn interval.
