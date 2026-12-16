@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "state": "dead",
-  "died_at": 1797450664.15,
-  "died_at_utc": "2026-12-16T19:51:04.149Z",
-  "updated_at": 1797450666.462,
-  "updated_at_utc": "2026-12-16T19:51:06.462Z",
-  "sequence": 1702
+  "state": "alive",
+  "died_at": null,
+  "died_at_utc": null,
+  "updated_at": 1797454284.461,
+  "updated_at_utc": "2026-12-16T20:51:24.460Z",
+  "sequence": 1703
 }
