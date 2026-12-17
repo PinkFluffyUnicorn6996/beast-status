@@ -5,5 +5,16 @@
   "died_at_utc": null,
   "updated_at": 1797504060.374,
   "updated_at_utc": "2026-12-17T10:41:00.373Z",
-  "sequence": 1717
+  "sequence": 1717,
+  "Alphaleus": {
+    "name": "Alphaleus",
+    "boss_id": 0,
+    "respawn_seconds": 290034,
+    "state": "alive",
+    "died_at": null,
+    "died_at_utc": null,
+    "updated_at": 1797505017.233,
+    "updated_at_utc": "2026-12-17T10:56:57.233Z",
+    "sequence": 1
+  }
 }
