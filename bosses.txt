@@ -6,7 +6,7 @@ The Huge Beast was seen alive on 12/17 13:40:57 GMT+3. Last recorded kill 12/17 
 ================================================================
   Alphaleus(Альфа) at 166 429
 ================================================================
-Alphaleus(Альфа) returned on 12/17 13:56:54 GMT+3 at 166 429. Last recorded kill 12/14 05:23:00 GMT+3. Measured respawn interval 80 hours and 33 minutes and 55 seconds.
+Alphaleus(Альфа) was killed on 12/17 13:58:53 GMT+3. Expected respawn 12/20 22:32:48 GMT+3.
 
 ================================================================
   Dipter(Крылатый воин) at 440 752
