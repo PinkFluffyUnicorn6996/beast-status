@@ -27,5 +27,16 @@
     "updated_at": 1797575006.086,
     "updated_at_utc": "2026-12-18T06:23:26.086Z",
     "sequence": 2
+  },
+  "Mystery of Antiquity": {
+    "name": "Mystery of Antiquity",
+    "boss_id": 0,
+    "respawn_seconds": 330015,
+    "state": "alive",
+    "died_at": null,
+    "died_at_utc": null,
+    "updated_at": 1797635590.295,
+    "updated_at_utc": "2026-12-18T23:13:10.294Z",
+    "sequence": 1
   }
 }
