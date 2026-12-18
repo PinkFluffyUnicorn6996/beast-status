@@ -16,5 +16,16 @@
     "updated_at": 1797505136.43,
     "updated_at_utc": "2026-12-17T10:58:56.429Z",
     "sequence": 2
+  },
+  "Dipter": {
+    "name": "Dipter",
+    "boss_id": 0,
+    "respawn_seconds": 300015,
+    "state": "alive",
+    "died_at": null,
+    "died_at_utc": null,
+    "updated_at": 1797574900.21,
+    "updated_at_utc": "2026-12-18T06:21:40.210Z",
+    "sequence": 1
   }
 }
