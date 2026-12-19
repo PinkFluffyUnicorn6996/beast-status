@@ -38,5 +38,16 @@
     "updated_at": 1797635749.362,
     "updated_at_utc": "2026-12-18T23:15:49.362Z",
     "sequence": 2
+  },
+  "Shadow Doll": {
+    "name": "Shadow Doll",
+    "boss_id": 0,
+    "respawn_seconds": 320036,
+    "state": "alive",
+    "died_at": null,
+    "died_at_utc": null,
+    "updated_at": 1797645140.26,
+    "updated_at_utc": "2026-12-19T01:52:20.259Z",
+    "sequence": 1
   }
 }
