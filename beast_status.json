@@ -43,11 +43,11 @@
     "name": "Shadow Doll",
     "boss_id": 0,
     "respawn_seconds": 320036,
-    "state": "alive",
-    "died_at": null,
-    "died_at_utc": null,
-    "updated_at": 1797645140.26,
-    "updated_at_utc": "2026-12-19T01:52:20.259Z",
-    "sequence": 1
+    "state": "dead",
+    "died_at": 1797645792.971,
+    "died_at_utc": "2026-12-19T02:03:12.971Z",
+    "updated_at": 1797645795.32,
+    "updated_at_utc": "2026-12-19T02:03:15.320Z",
+    "sequence": 2
   }
 }
