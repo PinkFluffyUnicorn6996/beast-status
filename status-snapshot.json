@@ -49,5 +49,16 @@
     "updated_at": 1797645795.32,
     "updated_at_utc": "2026-12-19T02:03:15.320Z",
     "sequence": 2
+  },
+  "Sonic Oppressor": {
+    "name": "Sonic Oppressor",
+    "boss_id": 0,
+    "respawn_seconds": 350016,
+    "state": "alive",
+    "died_at": null,
+    "died_at_utc": null,
+    "updated_at": 1797715839.275,
+    "updated_at_utc": "2026-12-19T21:30:39.274Z",
+    "sequence": 1
   }
 }
