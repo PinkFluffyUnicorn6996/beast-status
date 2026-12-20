@@ -65,11 +65,11 @@
     "name": "Sword Tamer(Стальной меч)",
     "boss_id": 0,
     "respawn_seconds": 360016,
-    "state": "alive",
-    "died_at": null,
-    "died_at_utc": null,
-    "updated_at": 1797735580.421,
-    "updated_at_utc": "2026-12-20T02:59:40.420Z",
-    "sequence": 1
+    "state": "dead",
+    "died_at": 1797735847.742,
+    "died_at_utc": "2026-12-20T03:04:07.742Z",
+    "updated_at": 1797735850.161,
+    "updated_at_utc": "2026-12-20T03:04:10.161Z",
+    "sequence": 2
   }
 }
