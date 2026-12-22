@@ -16,7 +16,7 @@ Dipter(Крылатый воин) was killed on 12/21 20:45:47 GMT+3. Expected r
 ================================================================
   Mystery of Antiquity (Загадка) at 320 953
 ================================================================
-Mystery of Antiquity (Загадка) was killed on 12/19 02:15:47 GMT+3. Expected respawn 12/22 21:56:02 GMT+3.
+Mystery of Antiquity (Загадка) returned on 12/22 21:56:02 GMT+3 at 320 953. Last recorded kill 12/19 02:15:47 GMT+3. Measured respawn interval 91 hours and 40 minutes and 16 seconds.
 
 ================================================================
   Harpy Wraith(Дух вдовы) at 260 823
