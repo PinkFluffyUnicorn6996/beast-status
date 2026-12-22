@@ -21,7 +21,7 @@ Mystery of Antiquity (Загадка) was killed on 12/22 22:00:32 GMT+3. Expect
 ================================================================
   Harpy Wraith(Дух вдовы) at 260 823
 ================================================================
-Harpy Wraith(Дух вдовы) returned on 12/23 01:38:15 GMT+3 at 260 823. Last recorded kill 12/15 10:17:31 GMT+3. Measured respawn interval 183 hours and 20 minutes and 44 seconds.
+Harpy Wraith(Дух вдовы) was killed on 12/23 01:42:29 GMT+3. Expected respawn 12/30 17:03:13 GMT+3.
 
 ================================================================
   Shadow Doll(Тень умершего) at 661 524
