@@ -76,11 +76,11 @@
     "name": "Harpy Wraith",
     "boss_id": 0,
     "respawn_seconds": 660043,
-    "state": "alive",
-    "died_at": null,
-    "died_at_utc": null,
-    "updated_at": 1797979098.468,
-    "updated_at_utc": "2026-12-22T22:38:18.468Z",
-    "sequence": 1
+    "state": "dead",
+    "died_at": 1797979349.189,
+    "died_at_utc": "2026-12-22T22:42:29.188Z",
+    "updated_at": 1797979351.637,
+    "updated_at_utc": "2026-12-22T22:42:31.636Z",
+    "sequence": 2
   }
 }
