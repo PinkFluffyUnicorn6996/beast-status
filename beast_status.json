@@ -54,12 +54,12 @@
     "name": "Sonic Oppressor",
     "boss_id": 0,
     "respawn_seconds": 350016,
-    "state": "dead",
-    "died_at": 1797716050.719,
-    "died_at_utc": "2026-12-19T21:34:10.719Z",
-    "updated_at": 1797716053.065,
-    "updated_at_utc": "2026-12-19T21:34:13.065Z",
-    "sequence": 2
+    "state": "alive",
+    "died_at": null,
+    "died_at_utc": null,
+    "updated_at": 1798066069.43,
+    "updated_at_utc": "2026-12-23T22:47:49.430Z",
+    "sequence": 3
   },
   "Sword Tamer(Стальной меч)": {
     "name": "Sword Tamer(Стальной меч)",
