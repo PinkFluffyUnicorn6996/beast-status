@@ -751,6 +751,9 @@
     ];
     const POLL_VISIBLE_MS = 10_000;
     const POLL_HIDDEN_MS = 30_000;
+    const LIVE_STATUS_URL = "https://beast-status-live.pinkfluffyunicorn6996.workers.dev/status";
+    const LIVE_POLL_VISIBLE_MS = 2_000;
+    const LIVE_POLL_HIDDEN_MS = 15_000;
     const MSK_OFFSET_MS = 3 * 60 * 60 * 1000;
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -770,12 +773,18 @@
     };
 
     let records = [];
+    let baseRecords = [];
+    let liveDocument = null;
+    let liveSignature = "";
     let cards = new Map();
     let lastSyncAt = null;
     let lastSyncDurationMs = null;
     let lastSyncError = null;
     let fetchInFlight = false;
     let pollTimer = null;
+    let liveFetchInFlight = false;
+    let livePollTimer = null;
+    let lastLiveErrorLogAt = 0;
 
     const pad2 = (n) => String(n).padStart(2, "0");
 
@@ -843,6 +852,83 @@
         if (best === null || Math.abs(ms - referenceMs) < Math.abs(best - referenceMs)) best = ms;
       }
       return best;
+    }
+
+    function parseTimestamp(primary, fallback) {
+      let value = primary;
+      if (value === null || value === undefined || value === "") value = fallback;
+      if (value === null || value === undefined || value === "") return null;
+      if (typeof value === "number" || /^\d+(\.\d+)?$/.test(String(value).trim())) {
+        const n = Number(value);
+        if (!Number.isFinite(n) || n <= 0) return null;
+        return n > 1e12 ? n : n * 1000;
+      }
+      const parsed = Date.parse(String(value));
+      return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+    }
+
+    function canonicalBossKey(name) {
+      let value = String(name || "")
+        .replace(/\s*\([А-Яа-яЁё][^()]*\)\s*$/, "")
+        .trim().toLocaleLowerCase();
+      if (value === "beast" || value === "the huge beast") return "beast";
+      return value;
+    }
+
+    function liveDocumentSignature(doc) {
+      if (!doc || typeof doc !== "object") return "";
+      const parts = [doc.state || "", doc.died_at || "", doc.updated_at || "", doc.sequence || 0];
+      for (const key of Object.keys(doc).sort()) {
+        const value = doc[key];
+        if (value && typeof value === "object" && !Array.isArray(value)) {
+          parts.push(key, value.state || "", value.died_at || "", value.updated_at || "", value.sequence || 0);
+        }
+      }
+      return parts.join("|");
+    }
+
+    function applyLiveStatus(base, doc) {
+      if (!Array.isArray(base) || !base.length || !doc || typeof doc !== "object") return base;
+      const liveByKey = new Map();
+      liveByKey.set("beast", {
+        state: doc.state, died_at: doc.died_at, died_at_utc: doc.died_at_utc,
+        updated_at: doc.updated_at, updated_at_utc: doc.updated_at_utc,
+        respawn_seconds: 3600
+      });
+      for (const [key, value] of Object.entries(doc)) {
+        if (!value || typeof value !== "object" || Array.isArray(value) || !value.state) continue;
+        const canonical = canonicalBossKey(value.name || key);
+        if (canonical) liveByKey.set(canonical, value);
+      }
+      return base.map((record) => {
+        const live = liveByKey.get(canonicalBossKey(record.name));
+        if (!live) return record;
+        const state = String(live.state || "").toLowerCase();
+        if (state !== "alive" && state !== "dead") return record;
+        const updatedAt = parseTimestamp(live.updated_at, live.updated_at_utc) || 0;
+        const recordStamp = Math.max(record.deathAt || 0, record.spawnAt || 0);
+        if (updatedAt && recordStamp && updatedAt + 1500 < recordStamp) return record;
+        const liveDied = parseTimestamp(live.died_at, live.died_at_utc);
+        let interval = Number(live.respawn_seconds);
+        if (!Number.isFinite(interval) || interval <= 0) interval = record.intervalSeconds;
+        if (record.key === "beast" && (!interval || interval <= 0)) interval = 3600;
+        if (state === "alive") {
+          return {
+            ...record, state: "alive",
+            deathAt: liveDied !== null ? liveDied : record.deathAt,
+            spawnAt: updatedAt || record.spawnAt || Date.now(),
+            respawnAt: null,
+            intervalSeconds: interval || null
+          };
+        }
+        const deathAt = liveDied !== null ? liveDied : record.deathAt;
+        const respawnAt = Number.isFinite(deathAt) && interval > 0
+          ? deathAt + interval * 1000 : record.respawnAt;
+        return {
+          ...record, state: "dead", deathAt, respawnAt,
+          spawnAt: null, intervalSeconds: interval || record.intervalSeconds
+        };
+      });
     }
 
     function parseSummary(summary, referenceMs) {
@@ -1399,7 +1485,8 @@
       if (fetchedText !== null) {
         const parsed = parseBossFile(fetchedText, Date.now());
         if (parsed.length) {
-          records = parsed;
+          baseRecords = parsed;
+          records = applyLiveStatus(baseRecords, liveDocument);
           lastSyncAt = Date.now();
           lastSyncDurationMs = performance.now() - started;
           lastSyncError = null;
@@ -1426,16 +1513,66 @@
       }, delay);
     }
 
-    els.refreshButton.addEventListener("click", () => { void fetchBossFile(); });
+    async function fetchLiveStatus() {
+      if (liveFetchInFlight) return;
+      liveFetchInFlight = true;
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 4000);
+      try {
+        const url = new URL(LIVE_STATUS_URL);
+        url.searchParams.set("_", `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+        const response = await fetch(url.toString(), {
+          method: "GET", mode: "cors", cache: "no-store", credentials: "omit",
+          signal: controller.signal, headers: { "Accept": "application/json" }
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        const signature = liveDocumentSignature(data);
+        if (signature !== liveSignature) {
+          liveSignature = signature;
+          liveDocument = data;
+          records = applyLiveStatus(baseRecords, liveDocument);
+          lastSyncAt = Date.now();
+          lastSyncDurationMs = null;
+          if (records.length) lastSyncError = null;
+          renderData();
+          updateStatus();
+        }
+      } catch (error) {
+        if (Date.now() - lastLiveErrorLogAt > 30_000) {
+          lastLiveErrorLogAt = Date.now();
+          console.warn("Live status endpoint unavailable; using bosses.txt.", error);
+        }
+      } finally {
+        window.clearTimeout(timeoutId);
+        liveFetchInFlight = false;
+      }
+    }
+
+    function scheduleLivePoll() {
+      if (livePollTimer !== null) window.clearTimeout(livePollTimer);
+      livePollTimer = null;
+      const delay = document.visibilityState === "hidden" ? LIVE_POLL_HIDDEN_MS : LIVE_POLL_VISIBLE_MS;
+      livePollTimer = window.setTimeout(async () => {
+        livePollTimer = null;
+        await fetchLiveStatus();
+        scheduleLivePoll();
+      }, delay);
+    }
+
+    els.refreshButton.addEventListener("click", () => { void fetchBossFile(); void fetchLiveStatus(); });
     document.addEventListener("visibilitychange", () => {
       schedulePoll();
-      if (document.visibilityState !== "hidden") void fetchBossFile();
+      scheduleLivePoll();
+      if (document.visibilityState !== "hidden") { void fetchBossFile(); void fetchLiveStatus(); }
     });
 
     renderData();
     updateStatus();
     void fetchBossFile();
+    void fetchLiveStatus();
     schedulePoll();
+    scheduleLivePoll();
     window.setInterval(updateCountdowns, 1000);
   </script>
 </body>
