@@ -11,6 +11,7 @@
   <meta property="og:title" content="Bestial Onslaught — Boss Respawn Tracker">
   <meta property="og:description" content="Live boss death times, expected respawns and respawn intervals from bosses.txt.">
   <title>Bestial Onslaught — Boss Respawn Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101725'/%3E%3Cpath d='M18 24 8 10l17 7 7-6 7 6 17-7-10 14M16 24c0-8 7-13 16-13s16 5 16 13v10c0 10-7 18-16 23-9-5-16-13-16-23V24Z' fill='none' stroke='%238fc2ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
     :root {
       color-scheme: dark;
@@ -81,10 +82,9 @@
     .aurora {
       position: absolute;
       border-radius: 50%;
-      filter: blur(76px);
-      opacity: .55;
+      opacity: .62;
       will-change: transform;
-      animation: drift 22s ease-in-out infinite alternate;
+      animation: drift 24s ease-in-out infinite alternate;
     }
     .aurora.one {
       width: 480px; height: 480px; left: -160px; top: -180px;
@@ -150,7 +150,6 @@
       color: var(--muted);
       font-size: 12px;
       font-weight: 650;
-      backdrop-filter: blur(12px);
       transition: border-color .25s ease, color .25s ease, background .25s ease;
     }
     .live-pill.ok { color: var(--green); border-color: rgba(98, 230, 176, .28); background: rgba(98, 230, 176, .07); }
@@ -196,7 +195,6 @@
         radial-gradient(480px 260px at 0% 100%, rgba(143, 194, 255, .12), transparent 64%),
         linear-gradient(145deg, rgba(20, 30, 49, .80), rgba(11, 16, 27, .68));
       box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .05);
-      backdrop-filter: blur(16px);
       animation: riseIn .65s .05s cubic-bezier(.2, .8, .2, 1) both;
     }
     .hero::before {
@@ -368,7 +366,6 @@
       background:
         linear-gradient(145deg, rgba(22, 33, 54, .78), rgba(11, 17, 29, .72));
       box-shadow: 0 16px 46px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .045);
-      backdrop-filter: blur(14px);
       transition: transform .22s cubic-bezier(.2, .8, .2, 1), border-color .22s ease, box-shadow .22s ease;
       animation: cardIn .55s var(--delay, 0ms) cubic-bezier(.2, .8, .2, 1) both;
     }
@@ -392,9 +389,8 @@
       position: absolute; z-index: -1;
       width: 220px; height: 220px; right: -110px; top: -120px;
       border-radius: 50%;
-      background: currentColor;
-      opacity: .12;
-      filter: blur(50px);
+      background: radial-gradient(circle, currentColor 0%, transparent 68%);
+      opacity: .14;
       transition: opacity .3s ease;
       pointer-events: none;
     }
@@ -519,8 +515,7 @@
     .detail dd.mono { font-family: var(--mono); font-size: 11.5px; }
     .detail dd.alive-text { color: var(--green); font-weight: 750; letter-spacing: .04em; }
 
-    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
-    .source-caption { color: var(--subtle); font-size: 11px; }
+    .card-foot { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: auto; }
     .copy-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
       padding: 9px 13px;
@@ -651,7 +646,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 19 7v5.2c0 4.1-2.7 6.9-7 8.3-4.3-1.4-7-4.2-7-8.3V7l7-3.5Z"/><path d="m9 12 2 2 4-4"/></svg>
         <span>Auto-refresh every 10s · read-only boss board</span>
       </div>
-      <div class="footer-right" id="lastSync">Not synced yet</div>
+      <div class="footer-right"><span id="lastSync">Not synced yet</span><span id="lastSyncMeta"></span> · <a href="https://github.com/PinkFluffyUnicorn6996/beast-status/blob/main/bosses.txt" target="_blank" rel="noopener">bosses.txt</a></div>
     </footer>
   </main>
 
@@ -674,7 +669,7 @@
       bossGrid: $("bossGrid"), livePill: $("livePill"), liveDot: $("liveDot"),
       connectionLabel: $("connectionLabel"), refreshButton: $("refreshButton"),
       notice: $("notice"), noticeText: $("noticeText"), lastSync: $("lastSync"),
-      statTotal: $("statTotal"), statNext: $("statNext")
+      lastSyncMeta: $("lastSyncMeta"), statTotal: $("statTotal"), statNext: $("statNext")
     };
 
     let records = [];
@@ -808,8 +803,10 @@
           title = title.slice(0, coordMatch.index).trim();
         }
         const keyName = title.toLocaleLowerCase();
-        if (keyName === "beast" || keyName === "the huge beast") {
+        if (keyName === "beast" || keyName === "the huge beast"
+            || keyName === "the huge beast(огромный зверь)") {
           title = "The Huge Beast(Огромный зверь)";
+          if (!coordinates) coordinates = "415 593";
         }
         const parsed = parseSummary(summary, referenceMs);
         if (!coordinates && parsed.coordsFromSummary) coordinates = parsed.coordsFromSummary;
@@ -879,6 +876,8 @@
 
     function setText(node, value) {
       const text = value === undefined || value === null ? "" : String(value);
+      if (node.__luxText === text) return;
+      node.__luxText = text;
       if (node.textContent !== text) node.textContent = text;
     }
 
@@ -936,12 +935,11 @@
 
       const foot = makeElement("footer", "card-foot");
       foot.className = "card-foot";
-      const caption = makeElement("span", "source-caption", "From bosses.txt");
       const copyButton = makeElement("button", "copy-btn");
       copyButton.type = "button";
       copyButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-label">Copy !boss message</span>';
       copyButton.addEventListener("click", () => { void copyRecordMessage(card.__record, copyButton); });
-      foot.append(caption, copyButton);
+      foot.append(copyButton);
 
       card.append(head, timerBlock, details, foot);
       return { card, name, stateLabel: pill.querySelector(".state-label"),
@@ -950,65 +948,85 @@
         record: record };
     }
 
-    function updateCard(record, view, now) {
+    function updateCardStatic(record, view) {
       view.record = record;
       view.card.__record = record;
-      let className = `boss-card ${record.state}`;
-      if (record.state === "dead" && Number.isFinite(record.respawnAt)) {
-        const remaining = Math.ceil((record.respawnAt - now) / 1000);
-        if (remaining > 0 && remaining <= 300) className += " urgent";
-      }
-      if (view.card.className !== className) view.card.className = className;
       setText(view.name, record.name);
       setText(view.stateLabel, record.state.toUpperCase());
       setText(view.death, Number.isFinite(record.deathAt) ? formatMskFull(record.deathAt) : "—");
       if (record.state === "alive") {
         setText(view.expected, "ALIVE");
-        view.expected.classList.add("alive-text");
+        if (!view.expected.classList.contains("alive-text")) view.expected.classList.add("alive-text");
       } else {
         setText(view.expected, Number.isFinite(record.respawnAt) ? formatMskFull(record.respawnAt) : "—");
-        view.expected.classList.remove("alive-text");
+        if (view.expected.classList.contains("alive-text")) view.expected.classList.remove("alive-text");
       }
-      setText(view.interval, record.intervalSeconds ? formatInterval(record.intervalSeconds) : "Unknown");
-      view.interval.classList.toggle("mono", !!record.intervalSeconds);
-      setText(view.coordinates, record.coordinates || "—");
-      view.coordinates.classList.toggle("mono", !!record.coordinates);
+      if (view.lastIntervalText !== record.intervalSeconds) {
+        view.lastIntervalText = record.intervalSeconds;
+        setText(view.interval, record.intervalSeconds ? formatInterval(record.intervalSeconds) : "Unknown");
+        view.interval.classList.toggle("mono", !!record.intervalSeconds);
+      }
+      if (view.lastCoordinates !== record.coordinates) {
+        view.lastCoordinates = record.coordinates;
+        setText(view.coordinates, record.coordinates || "—");
+        view.coordinates.classList.toggle("mono", !!record.coordinates);
+      }
+      view.expectedFull = record.state === "dead" && Number.isFinite(record.respawnAt)
+        ? `Expected respawn ${formatMskFull(record.respawnAt)}` : "";
+      view.durationMs = record.intervalSeconds > 0 ? record.intervalSeconds * 1000 : 0;
+      view.deathAt = record.deathAt;
+    }
 
+    function updateCardTimer(record, view, now) {
+      let className = `boss-card ${record.state}`;
+      let timerText, timerSub, progressWidth = 0;
       if (record.state === "alive") {
-        setText(view.timerValue, "ALIVE");
-        setText(view.timerSub, "Boss is up · waiting for the next kill");
-        view.progressFill.style.width = "100%";
+        timerText = "ALIVE";
+        timerSub = "Boss is up · waiting for the next kill";
+        progressWidth = 100;
       } else if (record.state === "dead" && Number.isFinite(record.respawnAt)) {
         const remaining = Math.ceil((record.respawnAt - now) / 1000);
         if (remaining > 0) {
-          setText(view.timerValue, formatClock(remaining));
-          setText(view.timerSub, `Expected respawn ${formatMskFull(record.respawnAt)}`);
+          timerText = formatClock(remaining);
+          timerSub = view.expectedFull;
+          if (remaining <= 300) className += " urgent";
         } else {
-          setText(view.timerValue, "00:00:00");
-          setText(view.timerSub, "Estimated respawn time passed · awaiting bosses.txt update");
+          timerText = "00:00:00";
+          timerSub = "Estimated respawn time passed · awaiting bosses.txt update";
         }
-        const duration = record.intervalSeconds && record.intervalSeconds > 0 ? record.intervalSeconds * 1000 : 0;
-        const elapsed = duration > 0 && Number.isFinite(record.deathAt)
-          ? (now - record.deathAt) / duration : 0;
-        view.progressFill.style.width = `${Math.max(0, Math.min(100, elapsed * 100))}%`;
+        const elapsed = view.durationMs > 0 && Number.isFinite(view.deathAt)
+          ? (now - view.deathAt) / view.durationMs : 0;
+        progressWidth = Math.max(0, Math.min(100, elapsed * 100));
       } else {
-        setText(view.timerValue, "TIME UNKNOWN");
-        setText(view.timerSub, record.state === "dead"
+        timerText = "TIME UNKNOWN";
+        timerSub = record.state === "dead"
           ? "Waiting for an expected respawn in bosses.txt"
-          : "No kill record yet");
-        view.progressFill.style.width = "0%";
+          : "No kill record yet";
+      }
+      if (view.card.className !== className) view.card.className = className;
+      setText(view.timerValue, timerText);
+      setText(view.timerSub, timerSub);
+      const rounded = Math.round(progressWidth * 10) / 10;
+      if (view.lastProgress !== rounded) {
+        view.lastProgress = rounded;
+        view.progressFill.style.width = `${rounded}%`;
       }
     }
 
     function updateStats(now = Date.now()) {
       setText(els.statTotal, String(records.length));
-      const next = sortRecords(records, now)
-        .filter((r) => r.state === "dead" && Number.isFinite(r.respawnAt) && r.respawnAt >= now)
-        .sort((a, b) => a.respawnAt - b.respawnAt)[0];
+      let next = null;
+      let alive = null;
+      for (const record of records) {
+        if (record.state === "dead" && Number.isFinite(record.respawnAt) && record.respawnAt >= now) {
+          if (!next || record.respawnAt < next.respawnAt) next = record;
+        } else if (!alive && record.state === "alive") {
+          alive = record;
+        }
+      }
       if (next) {
         setText(els.statNext, `${next.name} · ${formatClock(Math.ceil((next.respawnAt - now) / 1000))}`);
       } else {
-        const alive = records.find((r) => r.state === "alive");
         setText(els.statNext, alive ? `${alive.name} · ALIVE` : "—");
       }
     }
@@ -1040,7 +1058,8 @@
           cards.set(record.key, view);
           els.bossGrid.append(view.card);
         }
-        updateCard(record, view, now);
+        updateCardStatic(record, view);
+        updateCardTimer(record, view, now);
         const current = els.bossGrid.children[index];
         if (current !== view.card) els.bossGrid.insertBefore(view.card, current || null);
       });
@@ -1048,12 +1067,24 @@
     }
 
     function updateCountdowns() {
+      if (document.visibilityState === "hidden") return;
       const now = Date.now();
       for (const view of cards.values()) {
-        if (view.record) updateCard(view.record, view, now);
+        if (view.record) updateCardTimer(view.record, view, now);
       }
       updateStats(now);
-      updateStatus(now);
+      updateSyncLabel(now);
+    }
+
+    function updateSyncLabel(now = Date.now()) {
+      if (lastSyncAt === null) {
+        setText(els.lastSync, lastSyncError ? "Sync failed" : "Not synced yet");
+        setText(els.lastSyncMeta, "");
+        return;
+      }
+      setText(els.lastSync, `Synced ${relativeTime(lastSyncAt, now)}`);
+      const duration = lastSyncDurationMs === null ? "" : ` · ${Math.round(lastSyncDurationMs)}ms`;
+      setText(els.lastSyncMeta, duration);
     }
 
     function updateStatus(now = Date.now()) {
@@ -1066,24 +1097,22 @@
         mode = "ok";
         label = "Live · bosses.txt";
       }
-      els.liveDot.className = "live-dot" + (mode === "ok" ? "" : ` ${mode}`);
-      els.livePill.className = "live-pill" + (mode === "ok" ? " ok" : mode === "warn" ? " warn" : " down");
+      const dotClass = "live-dot" + (mode === "ok" ? "" : ` ${mode}`);
+      if (els.liveDot.className !== dotClass) els.liveDot.className = dotClass;
+      const pillClass = "live-pill" + (mode === "ok" ? " ok" : mode === "warn" ? " warn" : " down");
+      if (els.livePill.className !== pillClass) els.livePill.className = pillClass;
       setText(els.connectionLabel, label);
       if (lastSyncError) {
         const text = `Couldn't refresh bosses.txt: ${lastSyncError}${hasData ? " · showing the last loaded data." : ""}`;
-        if (els.noticeText.textContent !== text) els.noticeText.textContent = text;
+        setText(els.noticeText, text);
         if (!els.notice.classList.contains("visible")) els.notice.classList.add("visible");
-        els.notice.classList.toggle("error", !hasData);
+        if (hasData && els.notice.classList.contains("error")) els.notice.classList.remove("error");
+        else if (!hasData && !els.notice.classList.contains("error")) els.notice.classList.add("error");
       } else {
-        els.notice.classList.remove("visible");
+        if (els.notice.classList.contains("visible")) els.notice.classList.remove("visible");
         setText(els.noticeText, "");
       }
-      if (lastSyncAt === null) {
-        setText(els.lastSync, lastSyncError ? "Sync failed" : "Not synced yet");
-      } else {
-        const duration = lastSyncDurationMs === null ? "" : ` · ${Math.round(lastSyncDurationMs)}ms`;
-        els.lastSync.innerHTML = `Synced <span title="${new Date(lastSyncAt).toLocaleString()}">${relativeTime(lastSyncAt, now)}</span>${duration} · <a href="${BOSS_FILE_BLOB_URL}" target="_blank" rel="noopener">bosses.txt</a>`;
-      }
+      updateSyncLabel(now);
     }
 
     async function copyRecordMessage(record, button) {
