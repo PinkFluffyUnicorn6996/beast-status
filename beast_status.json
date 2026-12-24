@@ -9,13 +9,13 @@
   "Alphaleus": {
     "name": "Alphaleus",
     "boss_id": 0,
-    "respawn_seconds": 290016,
-    "state": "dead",
-    "died_at": 1797795249.04,
-    "died_at_utc": "2026-12-20T19:34:09.040Z",
-    "updated_at": 1797795251.395,
-    "updated_at_utc": "2026-12-20T19:34:11.395Z",
-    "sequence": 4
+    "respawn_seconds": 290015,
+    "state": "alive",
+    "died_at": null,
+    "died_at_utc": null,
+    "updated_at": 1798085266.379,
+    "updated_at_utc": "2026-12-24T04:07:46.379Z",
+    "sequence": 5
   },
   "Dipter": {
     "name": "Dipter",
