@@ -181,9 +181,7 @@
 
     /* sticky featured Beast banner */
     .featured-boss {
-      position: sticky;
-      top: 10px;
-      z-index: 25;
+      position: relative;
       display: grid;
       grid-template-columns: minmax(220px, 1.05fr) minmax(245px, .95fr) minmax(350px, 1.35fr);
       align-items: center;
@@ -238,7 +236,7 @@
     .featured-mark svg { width: 32px; height: 32px; }
     .featured-kicker { color: #d8b36a; font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
     .featured-name {
-      margin: 4px 0 7px;
+      margin: 0 0 8px;
       color: var(--text);
       font-size: clamp(17px, 2vw, 22px);
       line-height: 1.15;
@@ -277,7 +275,7 @@
     .featured-copy-row { display: flex; justify-content: flex-end; }
     .featured-copy { padding: 7px 11px; font-size: 11.5px; }
     @media (max-width: 860px) {
-      .featured-boss { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); position: static; min-height: 0; }
+      .featured-boss { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 0; }
       .featured-side { grid-column: 1 / -1; }
       .featured-timer-wrap { padding-left: 14px; }
     }
@@ -673,6 +671,19 @@
       </div>
     </header>
 
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Live boss tracker</div>
+        <h1>World bosses.<br><span>One live view.</span></h1>
+      </div>
+      <div class="hero-side">
+        <div class="hero-stats">
+          <div class="mini-stat"><div class="mini-stat-label">Tracked bosses</div><div class="mini-stat-value" id="statTotal">—</div></div>
+          <div class="mini-stat"><div class="mini-stat-label">Next respawn</div><div class="mini-stat-value green next" id="statNext"><span class="next-name" id="statNextName">—</span><span class="next-time" id="statNextTime"></span></div></div>
+        </div>
+      </div>
+    </section>
+
     <section class="featured-boss dead" id="featuredBoss" aria-label="The Huge Beast status" hidden>
       <div class="featured-ident">
         <div class="featured-mark" aria-hidden="true">
@@ -684,11 +695,10 @@
           </svg>
         </div>
         <div class="boss-ident-copy">
-          <div class="featured-kicker">Featured world boss</div>
           <h2 class="featured-name" id="featuredName">The Huge Beast(Огромный зверь)</h2>
           <div class="featured-badges">
             <div class="state-pill" id="featuredPill"><span class="state-dot"></span><span class="state-label" id="featuredState">—</span></div>
-            <span class="featured-note">Pinned live tracker</span>
+            <span class="featured-note">Live tracker</span>
           </div>
         </div>
       </div>
@@ -714,18 +724,6 @@
       </div>
     </section>
 
-    <section class="hero">
-      <div>
-        <div class="eyebrow"><span class="eyebrow-dot"></span> Live boss tracker</div>
-        <h1>World bosses.<br><span>One live view.</span></h1>
-      </div>
-      <div class="hero-side">
-        <div class="hero-stats">
-          <div class="mini-stat"><div class="mini-stat-label">Tracked bosses</div><div class="mini-stat-value" id="statTotal">—</div></div>
-          <div class="mini-stat"><div class="mini-stat-label">Next respawn</div><div class="mini-stat-value green next" id="statNext"><span class="next-name" id="statNextName">—</span><span class="next-time" id="statNextTime"></span></div></div>
-        </div>
-      </div>
-    </section>
 
     <div class="notice" id="notice" role="status"><span class="notice-dot"></span><span id="noticeText"></span></div>
 
