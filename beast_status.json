@@ -62,15 +62,15 @@
     "sequence": 4
   },
   "Sword Tamer(Стальной меч)": {
-    "name": "Sword Tamer(Стальной меч)",
+    "name": "Sword Tamer",
     "boss_id": 0,
     "respawn_seconds": 360016,
-    "state": "dead",
-    "died_at": 1797735847.742,
-    "died_at_utc": "2026-12-20T03:04:07.742Z",
-    "updated_at": 1797735850.161,
-    "updated_at_utc": "2026-12-20T03:04:10.161Z",
-    "sequence": 2
+    "state": "alive",
+    "died_at": null,
+    "died_at_utc": null,
+    "updated_at": 1798095865.507,
+    "updated_at_utc": "2026-12-24T07:04:25.506Z",
+    "sequence": 3
   },
   "Harpy Wraith": {
     "name": "Harpy Wraith",
