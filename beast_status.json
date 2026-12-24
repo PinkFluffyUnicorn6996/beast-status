@@ -65,12 +65,12 @@
     "name": "Sword Tamer",
     "boss_id": 0,
     "respawn_seconds": 360016,
-    "state": "alive",
-    "died_at": null,
-    "died_at_utc": null,
-    "updated_at": 1798095865.507,
-    "updated_at_utc": "2026-12-24T07:04:25.506Z",
-    "sequence": 3
+    "state": "dead",
+    "died_at": 1798096069.786,
+    "died_at_utc": "2026-12-24T07:07:49.786Z",
+    "updated_at": 1798096071.514,
+    "updated_at_utc": "2026-12-24T07:07:51.514Z",
+    "sequence": 4
   },
   "Harpy Wraith": {
     "name": "Harpy Wraith",
