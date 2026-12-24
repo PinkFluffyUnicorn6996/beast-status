@@ -53,7 +53,7 @@
         linear-gradient(180deg, #080c15 0%, #070a11 72%);
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     button { font: inherit; }
@@ -178,6 +178,113 @@
     .icon-btn:focus-visible, .copy-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
     .icon-btn svg { width: 18px; height: 18px; }
     .icon-btn.spinning svg { animation: spin .75s linear infinite; }
+
+    /* sticky featured Beast banner */
+    .featured-boss {
+      position: sticky;
+      top: 10px;
+      z-index: 25;
+      display: grid;
+      grid-template-columns: minmax(220px, 1.05fr) minmax(245px, .95fr) minmax(350px, 1.35fr);
+      align-items: center;
+      gap: 16px 20px;
+      width: 100%;
+      min-height: 176px;
+      margin: 0 0 18px;
+      padding: 17px 20px;
+      overflow: hidden;
+      isolation: isolate;
+      border: 1px solid rgba(244, 197, 106, .34);
+      border-radius: 26px;
+      background:
+        radial-gradient(460px 230px at 100% 0%, rgba(244, 197, 106, .16), transparent 68%),
+        radial-gradient(420px 240px at 0% 100%, rgba(143, 194, 255, .12), transparent 68%),
+        linear-gradient(132deg, rgba(38, 31, 22, .96), rgba(15, 21, 34, .97) 48%, rgba(12, 20, 31, .97));
+      box-shadow: 0 20px 58px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .07);
+      animation: riseIn .6s .02s cubic-bezier(.2, .8, .2, 1) both;
+    }
+    .featured-boss::before {
+      content: "";
+      position: absolute; inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #f4c56a 28%, #8fc2ff 58%, transparent);
+      opacity: .85;
+    }
+    .featured-boss::after {
+      content: "";
+      position: absolute; z-index: -1;
+      width: 260px; height: 260px; right: -80px; top: -130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 197, 106, .22), transparent 68%);
+      pointer-events: none;
+    }
+    .featured-boss[hidden] { display: none; }
+    .featured-boss.alive { border-color: rgba(98, 230, 176, .36); }
+    .featured-boss.unknown { border-color: rgba(255, 211, 125, .28); }
+    .featured-ident { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .featured-mark {
+      width: 54px; height: 54px;
+      display: grid; place-items: center;
+      flex: 0 0 auto;
+      border-radius: 17px;
+      border: 1px solid rgba(244, 197, 106, .36);
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .16), transparent 45%),
+        linear-gradient(145deg, rgba(244, 197, 106, .20), rgba(143, 194, 255, .08));
+      color: #f4c56a;
+      box-shadow: 0 10px 28px rgba(244, 197, 106, .12);
+    }
+    .featured-boss.alive .featured-mark { color: var(--green); border-color: rgba(98, 230, 176, .36); }
+    .featured-mark svg { width: 32px; height: 32px; }
+    .featured-kicker { color: #d8b36a; font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .featured-name {
+      margin: 4px 0 7px;
+      color: var(--text);
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.15;
+      font-weight: 760;
+      letter-spacing: -.025em;
+      overflow-wrap: anywhere;
+    }
+    .featured-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .featured-boss .state-pill { color: #f4c56a; }
+    .featured-boss.alive .state-pill { color: var(--green); }
+    .featured-boss.unknown .state-pill { color: var(--amber); }
+    .featured-note { color: var(--subtle); font-size: 10.5px; }
+    .featured-timer-wrap { min-width: 0; padding-left: 18px; border-left: 1px solid rgba(244, 197, 106, .16); }
+    .featured-timer {
+      margin: 5px 0 4px;
+      color: #ffd27a;
+      font-family: var(--mono);
+      font-size: clamp(30px, 4.3vw, 42px);
+      line-height: 1.05;
+      font-weight: 720;
+      letter-spacing: -.045em;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 26px rgba(244, 197, 106, .22);
+    }
+    .featured-boss.alive .featured-timer { color: var(--green); text-shadow: 0 0 26px rgba(98, 230, 176, .28); }
+    .featured-sub { min-height: 17px; color: var(--muted); font-size: 11.5px; line-height: 1.45; }
+    .featured-progress { margin-top: 11px; }
+    .featured-boss .progress-fill { background: linear-gradient(90deg, rgba(244, 197, 106, .25), #f4c56a); }
+    .featured-boss.alive .progress-fill { background: linear-gradient(90deg, rgba(98, 230, 176, .25), var(--green)); }
+    .featured-side { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+    .featured-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 0; }
+    .featured-details .detail { padding: 7px 9px; border-radius: 11px; background: rgba(7, 11, 19, .34); }
+    .featured-details .detail dt { font-size: 8.5px; }
+    .featured-details .detail dd { margin-top: 3px; font-size: 10.8px; line-height: 1.3; }
+    .featured-details .detail dd.mono { font-size: 10.5px; }
+    .featured-copy-row { display: flex; justify-content: flex-end; }
+    .featured-copy { padding: 7px 11px; font-size: 11.5px; }
+    @media (max-width: 860px) {
+      .featured-boss { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); position: static; min-height: 0; }
+      .featured-side { grid-column: 1 / -1; }
+      .featured-timer-wrap { padding-left: 14px; }
+    }
+    @media (max-width: 620px) {
+      .featured-boss { grid-template-columns: 1fr; padding: 16px; gap: 14px; }
+      .featured-timer-wrap { padding-left: 0; border-left: 0; border-top: 1px solid rgba(244, 197, 106, .16); padding-top: 12px; }
+    }
 
     /* hero */
     .hero {
@@ -566,6 +673,47 @@
       </div>
     </header>
 
+    <section class="featured-boss dead" id="featuredBoss" aria-label="The Huge Beast status" hidden>
+      <div class="featured-ident">
+        <div class="featured-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 24 8 10l17 7 7-6 7 6 17-7-10 14"/>
+            <path d="M16 24c0-8 7-13 16-13s16 5 16 13v10c0 10-7 18-16 23-9-5-16-13-16-23V24Z"/>
+            <path d="m21 29 10 4-2 5-9-2M43 29l-10 4 2 5 9-2"/>
+            <path d="m27 42 5 5 5-5M32 35v7"/>
+          </svg>
+        </div>
+        <div class="boss-ident-copy">
+          <div class="featured-kicker">Featured world boss</div>
+          <h2 class="featured-name" id="featuredName">The Huge Beast(Огромный зверь)</h2>
+          <div class="featured-badges">
+            <div class="state-pill" id="featuredPill"><span class="state-dot"></span><span class="state-label" id="featuredState">—</span></div>
+            <span class="featured-note">Pinned live tracker</span>
+          </div>
+        </div>
+      </div>
+      <div class="featured-timer-wrap">
+        <div class="timer-top"><span class="timer-label">Respawns in</span><span class="timer-hint">GMT+3</span></div>
+        <div class="featured-timer" id="featuredTimer">--:--:--</div>
+        <div class="featured-sub" id="featuredSub">Waiting for boss data…</div>
+        <div class="progress featured-progress"><div class="progress-fill" id="featuredProgress"></div></div>
+      </div>
+      <div class="featured-side">
+        <dl class="featured-details">
+          <div class="detail"><dt>Death time</dt><dd id="featuredDeath">—</dd></div>
+          <div class="detail"><dt>Expected respawn</dt><dd id="featuredExpected">—</dd></div>
+          <div class="detail"><dt>Respawn interval</dt><dd id="featuredInterval">—</dd></div>
+          <div class="detail"><dt>Coordinates</dt><dd id="featuredCoords">—</dd></div>
+        </dl>
+        <div class="featured-copy-row">
+          <button class="copy-btn featured-copy" id="featuredCopy" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="copy-label">Copy !boss message</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <section class="hero">
       <div>
         <div class="eyebrow"><span class="eyebrow-dot"></span> Live boss tracker</div>
@@ -614,7 +762,13 @@
       connectionLabel: $("connectionLabel"), refreshButton: $("refreshButton"),
       notice: $("notice"), noticeText: $("noticeText"), lastSync: $("lastSync"),
       lastSyncMeta: $("lastSyncMeta"), statTotal: $("statTotal"),
-      statNext: $("statNext"), statNextName: $("statNextName"), statNextTime: $("statNextTime")
+      statNext: $("statNext"), statNextName: $("statNextName"), statNextTime: $("statNextTime"),
+      featuredBoss: $("featuredBoss"), featuredName: $("featuredName"),
+      featuredState: $("featuredState"), featuredTimer: $("featuredTimer"),
+      featuredSub: $("featuredSub"), featuredProgress: $("featuredProgress"),
+      featuredDeath: $("featuredDeath"), featuredExpected: $("featuredExpected"),
+      featuredInterval: $("featuredInterval"), featuredCoords: $("featuredCoords"),
+      featuredCopy: $("featuredCopy")
     };
 
     let records = [];
@@ -739,7 +893,7 @@
     function parseBossFile(text, referenceMs = Date.now()) {
       const normalized = String(text || "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
       const sectionRe = /^={16,}[ \t]*\n([^\n]+)\n={16,}[ \t]*\n([^\n]*)/gm;
-      const result = [];
+      const byKey = new Map();
       let match;
       while ((match = sectionRe.exec(normalized)) !== null) {
         let title = match[1].trim();
@@ -751,15 +905,19 @@
           coordinates = `${coordMatch[1]} ${coordMatch[2]}`;
           title = title.slice(0, coordMatch.index).trim();
         }
-        const keyName = title.toLocaleLowerCase();
-        if (keyName === "beast" || keyName === "the huge beast"
-            || keyName === "the huge beast(огромный зверь)") {
+        let keyName = title.toLocaleLowerCase();
+        const isBeast = keyName === "beast" || keyName === "the huge beast"
+          || keyName === "the huge beast(огромный зверь)"
+          || keyName === "the huge beast (огромный зверь)";
+        if (isBeast) {
+          keyName = "beast";
           title = "The Huge Beast(Огромный зверь)";
           if (!coordinates) coordinates = "415 593";
         }
         const parsed = parseSummary(summary, referenceMs);
+        if (isBeast && !parsed.intervalSeconds) parsed.intervalSeconds = 3600;
         if (!coordinates && parsed.coordsFromSummary) coordinates = parsed.coordsFromSummary;
-        result.push({
+        const record = {
           key: keyName,
           name: title,
           coordinates,
@@ -769,9 +927,14 @@
           respawnAt: parsed.respawnAt,
           spawnAt: parsed.spawnAt,
           intervalSeconds: parsed.intervalSeconds
-        });
+        };
+        const previous = byKey.get(keyName);
+        const recordStamp = Math.max(parsed.spawnAt || 0, parsed.deathAt || 0, parsed.respawnAt || 0);
+        const previousStamp = previous
+          ? Math.max(previous.spawnAt || 0, previous.deathAt || 0, previous.respawnAt || 0) : -1;
+        if (!previous || recordStamp >= previousStamp) byKey.set(keyName, record);
       }
-      return result;
+      return Array.from(byKey.values());
     }
 
     function stripTranslation(name) {
@@ -829,6 +992,85 @@
       node.__luxText = text;
       if (node.textContent !== text) node.textContent = text;
     }
+
+    const featuredView = {
+      record: null,
+      lastProgress: null,
+      lastIntervalText: undefined,
+      lastCoordinates: undefined,
+      expectedFull: "",
+      durationMs: 0,
+      deathAt: null
+    };
+
+    function updateFeaturedStatic(record) {
+      featuredView.record = record;
+      setText(els.featuredName, record.name);
+      setText(els.featuredDeath, Number.isFinite(record.deathAt) ? formatMskFull(record.deathAt) : "—");
+      if (record.state === "alive") {
+        setText(els.featuredExpected, "ALIVE");
+        if (!els.featuredExpected.classList.contains("alive-text")) els.featuredExpected.classList.add("alive-text");
+      } else {
+        setText(els.featuredExpected, Number.isFinite(record.respawnAt) ? formatMskFull(record.respawnAt) : "—");
+        if (els.featuredExpected.classList.contains("alive-text")) els.featuredExpected.classList.remove("alive-text");
+      }
+      if (featuredView.lastIntervalText !== record.intervalSeconds) {
+        featuredView.lastIntervalText = record.intervalSeconds;
+        setText(els.featuredInterval, record.intervalSeconds ? formatInterval(record.intervalSeconds) : "Unknown");
+        els.featuredInterval.classList.toggle("mono", !!record.intervalSeconds);
+      }
+      if (featuredView.lastCoordinates !== record.coordinates) {
+        featuredView.lastCoordinates = record.coordinates;
+        setText(els.featuredCoords, record.coordinates || "—");
+        els.featuredCoords.classList.toggle("mono", !!record.coordinates);
+      }
+      featuredView.expectedFull = record.state === "dead" && Number.isFinite(record.respawnAt)
+        ? `Expected respawn ${formatMskFull(record.respawnAt)}` : "";
+      featuredView.durationMs = record.intervalSeconds > 0 ? record.intervalSeconds * 1000 : 0;
+      featuredView.deathAt = record.deathAt;
+    }
+
+    function updateFeaturedTimer(record, now) {
+      if (!record) return;
+      let className = `featured-boss ${record.state}`;
+      let timerText, timerSub, progressWidth = 0;
+      if (record.state === "alive") {
+        timerText = "ALIVE";
+        timerSub = "Boss is up · waiting for the next kill";
+        progressWidth = 100;
+      } else if (record.state === "dead" && Number.isFinite(record.respawnAt)) {
+        const remaining = Math.ceil((record.respawnAt - now) / 1000);
+        if (remaining > 0) {
+          timerText = formatClock(remaining);
+          timerSub = featuredView.expectedFull;
+          if (remaining <= 300) className += " urgent";
+        } else {
+          timerText = "00:00:00";
+          timerSub = "Estimated respawn time passed · awaiting status update";
+        }
+        const elapsed = featuredView.durationMs > 0 && Number.isFinite(featuredView.deathAt)
+          ? (now - featuredView.deathAt) / featuredView.durationMs : 0;
+        progressWidth = Math.max(0, Math.min(100, elapsed * 100));
+      } else {
+        timerText = "TIME UNKNOWN";
+        timerSub = record.state === "dead"
+          ? "Waiting for expected respawn data"
+          : "No kill record yet";
+      }
+      if (els.featuredBoss.className !== className) els.featuredBoss.className = className;
+      setText(els.featuredState, record.state.toUpperCase());
+      setText(els.featuredTimer, timerText);
+      setText(els.featuredSub, timerSub);
+      const rounded = Math.round(progressWidth * 10) / 10;
+      if (featuredView.lastProgress !== rounded) {
+        featuredView.lastProgress = rounded;
+        els.featuredProgress.style.width = `${rounded}%`;
+      }
+    }
+
+    els.featuredCopy.addEventListener("click", () => {
+      void copyRecordMessage(featuredView.record, els.featuredCopy);
+    });
 
     function makeElement(tag, className, text) {
       const el = document.createElement(tag);
@@ -991,7 +1233,17 @@
 
     function renderData(now = Date.now()) {
       const ordered = sortRecords(records, now);
-      if (!ordered.length) {
+      const featured = ordered.find((record) => record.key === "beast") || null;
+      if (featured) {
+        els.featuredBoss.hidden = false;
+        updateFeaturedStatic(featured);
+        updateFeaturedTimer(featured, now);
+      } else {
+        els.featuredBoss.hidden = true;
+        featuredView.record = null;
+      }
+      const gridRecords = ordered.filter((record) => record.key !== "beast");
+      if (!gridRecords.length) {
         if (!els.bossGrid.querySelector(".empty-state")) {
           const empty = makeElement("div", "empty-state");
           empty.innerHTML = '<div class="loader"></div>Waiting for boss data…';
@@ -1002,14 +1254,14 @@
       }
       const empty = els.bossGrid.querySelector(".empty-state");
       if (empty) empty.remove();
-      const present = new Set(ordered.map((record) => record.key));
+      const present = new Set(gridRecords.map((record) => record.key));
       for (const [key, view] of cards.entries()) {
         if (!present.has(key)) {
           view.card.remove();
           cards.delete(key);
         }
       }
-      ordered.forEach((record, index) => {
+      gridRecords.forEach((record, index) => {
         let view = cards.get(record.key);
         if (!view) {
           view = createCard(record, index);
@@ -1030,6 +1282,7 @@
       for (const view of cards.values()) {
         if (view.record) updateCardTimer(view.record, view, now);
       }
+      if (featuredView.record) updateFeaturedTimer(featuredView.record, now);
       updateStats(now);
       updateSyncLabel(now);
     }
