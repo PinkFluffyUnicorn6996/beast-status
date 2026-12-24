@@ -296,7 +296,7 @@
       animation: coreFloat 4.5s ease-in-out infinite;
     }
     .orbit-core svg { width: 31px; height: 31px; }
-    .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hero-stats { display: grid; grid-template-columns: 1fr; gap: 10px; }
     .mini-stat {
       padding: 12px 13px;
       border: 1px solid var(--border);
@@ -306,6 +306,13 @@
     .mini-stat-label { color: var(--subtle); font-size: 10px; text-transform: uppercase; letter-spacing: .10em; font-weight: 700; }
     .mini-stat-value { margin-top: 5px; font-family: var(--mono); font-size: 14px; font-weight: 650; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mini-stat-value.green { color: var(--green); }
+    .mini-stat-value.next {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 6px 10px;
+      flex-wrap: wrap; white-space: normal; overflow: visible; text-overflow: clip;
+      font-family: var(--sans); font-size: 13px; line-height: 1.35; overflow-wrap: anywhere;
+    }
+    .mini-stat-value.next .next-name { min-width: 0; flex: 1 1 auto; overflow-wrap: anywhere; }
+    .mini-stat-value.next .next-time { flex: 0 0 auto; font-family: var(--mono); font-size: 14px; white-space: nowrap; }
 
     .notice {
       display: flex; align-items: center; gap: 10px;
@@ -630,7 +637,7 @@
         </div>
         <div class="hero-stats">
           <div class="mini-stat"><div class="mini-stat-label">Tracked bosses</div><div class="mini-stat-value" id="statTotal">—</div></div>
-          <div class="mini-stat"><div class="mini-stat-label">Next respawn</div><div class="mini-stat-value green" id="statNext">—</div></div>
+          <div class="mini-stat"><div class="mini-stat-label">Next respawn</div><div class="mini-stat-value green next" id="statNext"><span class="next-name" id="statNextName">—</span><span class="next-time" id="statNextTime"></span></div></div>
         </div>
       </div>
     </section>
@@ -669,7 +676,8 @@
       bossGrid: $("bossGrid"), livePill: $("livePill"), liveDot: $("liveDot"),
       connectionLabel: $("connectionLabel"), refreshButton: $("refreshButton"),
       notice: $("notice"), noticeText: $("noticeText"), lastSync: $("lastSync"),
-      lastSyncMeta: $("lastSyncMeta"), statTotal: $("statTotal"), statNext: $("statNext")
+      lastSyncMeta: $("lastSyncMeta"), statTotal: $("statTotal"),
+      statNext: $("statNext"), statNextName: $("statNextName"), statNextTime: $("statNextTime")
     };
 
     let records = [];
@@ -1018,6 +1026,10 @@
       let next = null;
       let alive = null;
       for (const record of records) {
+        const key = String(record.key || "");
+        const isBeast = key === "beast" || key === "the huge beast"
+          || key === "the huge beast(огромный зверь)" || key === "the huge beast (огромный зверь)";
+        if (isBeast) continue;
         if (record.state === "dead" && Number.isFinite(record.respawnAt) && record.respawnAt >= now) {
           if (!next || record.respawnAt < next.respawnAt) next = record;
         } else if (!alive && record.state === "alive") {
@@ -1025,9 +1037,14 @@
         }
       }
       if (next) {
-        setText(els.statNext, `${next.name} · ${formatClock(Math.ceil((next.respawnAt - now) / 1000))}`);
+        setText(els.statNextName, next.name);
+        setText(els.statNextTime, formatClock(Math.ceil((next.respawnAt - now) / 1000)));
+      } else if (alive) {
+        setText(els.statNextName, alive.name);
+        setText(els.statNextTime, "ALIVE");
       } else {
-        setText(els.statNext, alive ? `${alive.name} · ALIVE` : "—");
+        setText(els.statNextName, "—");
+        setText(els.statNextTime, "");
       }
     }
 
