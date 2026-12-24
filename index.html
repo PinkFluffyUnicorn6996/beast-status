@@ -616,7 +616,6 @@
       <div>
         <div class="eyebrow"><span class="eyebrow-dot"></span> Live from bosses.txt</div>
         <h1>World bosses.<br><span>One live view.</span></h1>
-        <p>Death times, expected respawns and respawn intervals are read directly from <code>bosses.txt</code> on GitHub. Countdowns tick locally every second and the file is re-checked automatically.</p>
         <div class="hero-actions">
           <a class="source-link" href="https://github.com/PinkFluffyUnicorn6996/beast-status/blob/main/bosses.txt" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M20 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4"/></svg>
@@ -808,10 +807,14 @@
           coordinates = `${coordMatch[1]} ${coordMatch[2]}`;
           title = title.slice(0, coordMatch.index).trim();
         }
+        const keyName = title.toLocaleLowerCase();
+        if (keyName === "beast" || keyName === "the huge beast") {
+          title = "The Huge Beast(Огромный зверь)";
+        }
         const parsed = parseSummary(summary, referenceMs);
         if (!coordinates && parsed.coordsFromSummary) coordinates = parsed.coordsFromSummary;
         result.push({
-          key: title.toLocaleLowerCase(),
+          key: keyName,
           name: title,
           coordinates,
           summary,
