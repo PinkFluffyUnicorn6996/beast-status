@@ -7,9 +7,9 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="description" content="Live world boss respawn countdowns for Bestial Onslaught, powered by bosses.txt.">
+  <meta name="description" content="Live world boss respawn countdowns for Bestial Onslaught.">
   <meta property="og:title" content="Bestial Onslaught — Boss Respawn Tracker">
-  <meta property="og:description" content="Live boss death times, expected respawns and respawn intervals from bosses.txt.">
+  <meta property="og:description" content="Live boss death times, expected respawns and respawn intervals.">
   <title>Bestial Onslaught — Boss Respawn Tracker</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101725'/%3E%3Cpath d='M18 24 8 10l17 7 7-6 7 6 17-7-10 14M16 24c0-8 7-13 16-13s16 5 16 13v10c0 10-7 18-16 23-9-5-16-13-16-23V24Z' fill='none' stroke='%238fc2ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
@@ -175,7 +175,7 @@
     }
     .icon-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--panel-2); transform: translateY(-1px); }
     .icon-btn:active { transform: translateY(0) scale(.96); }
-    .icon-btn:focus-visible, .copy-btn:focus-visible, .source-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .icon-btn:focus-visible, .copy-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
     .icon-btn svg { width: 18px; height: 18px; }
     .icon-btn.spinning svg { animation: spin .75s linear infinite; }
 
@@ -248,54 +248,7 @@
       border-radius: 6px;
       background: rgba(143, 194, 255, .09);
     }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .source-link {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 9px 13px;
-      border: 1px solid rgba(143, 194, 255, .24);
-      border-radius: 12px;
-      background: rgba(143, 194, 255, .08);
-      color: #cfe4ff;
-      font-size: 12px; font-weight: 650;
-      text-decoration: none;
-      transition: transform .18s ease, background .18s ease, border-color .18s ease;
-    }
-    .source-link:hover { transform: translateY(-1px); background: rgba(143, 194, 255, .14); border-color: rgba(143, 194, 255, .38); }
-    .source-link svg { width: 15px; height: 15px; }
     .hero-side { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-    .hero-orbit {
-      position: relative;
-      min-height: 158px;
-      border: 1px solid rgba(143, 194, 255, .16);
-      border-radius: 22px;
-      background:
-        radial-gradient(circle at 50% 50%, rgba(98, 230, 176, .12), transparent 56%),
-        rgba(8, 13, 23, .44);
-      overflow: hidden;
-    }
-    .hero-orbit::before, .hero-orbit::after {
-      content: "";
-      position: absolute; left: 50%; top: 50%;
-      border: 1px solid rgba(143, 194, 255, .16);
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      animation: orbitPulse 4s ease-in-out infinite;
-    }
-    .hero-orbit::before { width: 112px; height: 112px; }
-    .hero-orbit::after { width: 166px; height: 166px; animation-delay: 1.4s; opacity: .65; }
-    .orbit-core {
-      position: absolute; left: 50%; top: 50%;
-      width: 58px; height: 58px;
-      display: grid; place-items: center;
-      transform: translate(-50%, -50%);
-      border-radius: 18px;
-      border: 1px solid rgba(98, 230, 176, .35);
-      background: linear-gradient(145deg, rgba(98, 230, 176, .18), rgba(143, 194, 255, .10));
-      color: var(--green);
-      box-shadow: 0 0 38px rgba(98, 230, 176, .16);
-      animation: coreFloat 4.5s ease-in-out infinite;
-    }
-    .orbit-core svg { width: 31px; height: 31px; }
     .hero-stats { display: grid; grid-template-columns: 1fr; gap: 10px; }
     .mini-stat {
       padding: 12px 13px;
@@ -571,7 +524,6 @@
       .page { width: min(100% - 24px, 1040px); padding-top: 16px; }
       .hero { grid-template-columns: 1fr; padding: 21px; border-radius: 24px; }
       .hero-side { grid-template-columns: 1fr; }
-      .hero-orbit { display: none; }
       .boss-grid { grid-template-columns: 1fr; }
       .brand-sub { display: none; }
       .live-pill { padding: 8px 10px; }
@@ -608,7 +560,7 @@
       </div>
       <div class="top-actions">
         <div class="live-pill" id="livePill"><span class="live-dot" id="liveDot"></span><span id="connectionLabel">Connecting</span></div>
-        <button class="icon-btn" id="refreshButton" type="button" aria-label="Refresh bosses.txt now" title="Refresh now">
+        <button class="icon-btn" id="refreshButton" type="button" aria-label="Refresh boss data" title="Refresh now">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4.8 9A7.5 7.5 0 0 1 18 6.5L20 12M4 17v-5h5"/><path d="M20 15a7.5 7.5 0 0 1-13.2 2.5L4 12"/></svg>
         </button>
       </div>
@@ -616,25 +568,10 @@
 
     <section class="hero">
       <div>
-        <div class="eyebrow"><span class="eyebrow-dot"></span> Live from bosses.txt</div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Live boss tracker</div>
         <h1>World bosses.<br><span>One live view.</span></h1>
-        <div class="hero-actions">
-          <a class="source-link" href="https://github.com/PinkFluffyUnicorn6996/beast-status/blob/main/bosses.txt" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M20 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4"/></svg>
-            View bosses.txt on GitHub
-          </a>
-        </div>
       </div>
       <div class="hero-side">
-        <div class="hero-orbit" aria-hidden="true">
-          <div class="orbit-core">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 24 8 10l17 7 7-6 7 6 17-7-10 14"/>
-              <path d="M16 24c0-8 7-13 16-13s16 5 16 13v10c0 10-7 18-16 23-9-5-16-13-16-23V24Z"/>
-              <path d="M27 35h10M32 35v7"/>
-            </svg>
-          </div>
-        </div>
         <div class="hero-stats">
           <div class="mini-stat"><div class="mini-stat-label">Tracked bosses</div><div class="mini-stat-value" id="statTotal">—</div></div>
           <div class="mini-stat"><div class="mini-stat-label">Next respawn</div><div class="mini-stat-value green next" id="statNext"><span class="next-name" id="statNextName">—</span><span class="next-time" id="statNextTime"></span></div></div>
@@ -645,7 +582,7 @@
     <div class="notice" id="notice" role="status"><span class="notice-dot"></span><span id="noticeText"></span></div>
 
     <section class="boss-grid" id="bossGrid" aria-label="Boss respawn cards">
-      <div class="empty-state" id="emptyState"><div class="loader"></div>Loading bosses.txt from GitHub…</div>
+      <div class="empty-state" id="emptyState"><div class="loader"></div>Loading boss data…</div>
     </section>
 
     <footer>
@@ -653,7 +590,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 19 7v5.2c0 4.1-2.7 6.9-7 8.3-4.3-1.4-7-4.2-7-8.3V7l7-3.5Z"/><path d="m9 12 2 2 4-4"/></svg>
         <span>Auto-refresh every 10s · read-only boss board</span>
       </div>
-      <div class="footer-right"><span id="lastSync">Not synced yet</span><span id="lastSyncMeta"></span> · <a href="https://github.com/PinkFluffyUnicorn6996/beast-status/blob/main/bosses.txt" target="_blank" rel="noopener">bosses.txt</a></div>
+      <div class="footer-right"><span id="lastSync">Not synced yet</span><span id="lastSyncMeta"></span></div>
     </footer>
   </main>
 
@@ -780,8 +717,12 @@
         if (total > 0) measuredSeconds = total;
       }
       let state = "unknown";
-      if (spawnAt !== null && (deathAt === null || spawnAt >= deathAt)) state = "alive";
-      else if (deathAt !== null) state = "dead";
+      const aliveNotice = /(?:returned to our world|returned on|was seen alive on)/i.test(text);
+      if (aliveNotice || (spawnAt !== null && (deathAt === null || spawnAt >= deathAt))) {
+        state = "alive";
+      } else if (deathAt !== null) {
+        state = "dead";
+      }
       let intervalSeconds = null;
       if (respawnAt !== null && deathAt !== null && respawnAt > deathAt) {
         intervalSeconds = Math.round((respawnAt - deathAt) / 1000);
@@ -929,7 +870,7 @@
       const timerTop = makeElement("div", "timer-top");
       timerTop.append(makeElement("div", "timer-label", "Respawns in"), makeElement("div", "timer-hint", "GMT+3"));
       const timerValue = makeElement("div", "timer-value", "--:--:--");
-      const timerSub = makeElement("div", "timer-sub", "Waiting for bosses.txt…");
+      const timerSub = makeElement("div", "timer-sub", "Waiting for boss data…");
       const progress = makeElement("div", "progress");
       const progressFill = makeElement("div", "progress-fill");
       progress.append(progressFill);
@@ -1000,7 +941,7 @@
           if (remaining <= 300) className += " urgent";
         } else {
           timerText = "00:00:00";
-          timerSub = "Estimated respawn time passed · awaiting bosses.txt update";
+          timerSub = "Estimated respawn time passed · awaiting status update";
         }
         const elapsed = view.durationMs > 0 && Number.isFinite(view.deathAt)
           ? (now - view.deathAt) / view.durationMs : 0;
@@ -1008,7 +949,7 @@
       } else {
         timerText = "TIME UNKNOWN";
         timerSub = record.state === "dead"
-          ? "Waiting for an expected respawn in bosses.txt"
+          ? "Waiting for expected respawn data"
           : "No kill record yet";
       }
       if (view.card.className !== className) view.card.className = className;
@@ -1053,7 +994,7 @@
       if (!ordered.length) {
         if (!els.bossGrid.querySelector(".empty-state")) {
           const empty = makeElement("div", "empty-state");
-          empty.innerHTML = '<div class="loader"></div>Waiting for bosses.txt from GitHub…';
+          empty.innerHTML = '<div class="loader"></div>Waiting for boss data…';
           els.bossGrid.append(empty);
         }
         updateStats(now);
@@ -1112,7 +1053,7 @@
         label = hasData ? "Stale data" : "Offline";
       } else if (lastSyncAt !== null && hasData) {
         mode = "ok";
-        label = "Live · bosses.txt";
+        label = "LIVE";
       }
       const dotClass = "live-dot" + (mode === "ok" ? "" : ` ${mode}`);
       if (els.liveDot.className !== dotClass) els.liveDot.className = dotClass;
@@ -1120,7 +1061,7 @@
       if (els.livePill.className !== pillClass) els.livePill.className = pillClass;
       setText(els.connectionLabel, label);
       if (lastSyncError) {
-        const text = `Couldn't refresh bosses.txt: ${lastSyncError}${hasData ? " · showing the last loaded data." : ""}`;
+        const text = `Couldn't refresh boss data: ${lastSyncError}${hasData ? " · showing the last loaded data." : ""}`;
         setText(els.noticeText, text);
         if (!els.notice.classList.contains("visible")) els.notice.classList.add("visible");
         if (hasData && els.notice.classList.contains("error")) els.notice.classList.remove("error");
@@ -1195,7 +1136,7 @@
           });
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
           const text = await response.text();
-          if (!text.trim() || !/=/.test(text)) throw new Error("bosses.txt is empty or invalid");
+          if (!text.trim() || !/=/.test(text)) throw new Error("Boss data is empty or invalid");
           fetchedText = text;
           break;
         } catch (error) {
@@ -1212,7 +1153,7 @@
           lastSyncDurationMs = performance.now() - started;
           lastSyncError = null;
         } else {
-          lastSyncError = "No bosses found in bosses.txt";
+          lastSyncError = "No bosses found in boss data";
         }
       } else if (lastError) {
         lastSyncError = lastError.name === "AbortError" ? "request timed out" : (lastError.message || String(lastError));
