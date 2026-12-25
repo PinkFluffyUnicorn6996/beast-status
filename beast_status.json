@@ -31,13 +31,13 @@
   "Mystery of Antiquity": {
     "name": "Mystery of Antiquity",
     "boss_id": 0,
-    "respawn_seconds": 330015,
+    "respawn_seconds": 330017,
     "state": "dead",
     "died_at": 1797966032.741,
-    "died_at_utc": "2026-12-22T19:00:32.740Z",
-    "updated_at": 1797966035.373,
-    "updated_at_utc": "2026-12-22T19:00:35.372Z",
-    "sequence": 4
+    "died_at_utc": "2026-12-22T19:00:32.741Z",
+    "updated_at": 1798175173.873,
+    "updated_at_utc": "2026-12-25T05:06:13.873Z",
+    "sequence": 5
   },
   "Shadow Doll": {
     "name": "Shadow Doll",
