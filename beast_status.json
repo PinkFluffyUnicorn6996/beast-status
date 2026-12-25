@@ -21,12 +21,12 @@
     "name": "Dipter",
     "boss_id": 0,
     "respawn_seconds": 300017,
-    "state": "alive",
-    "died_at": null,
-    "died_at_utc": null,
-    "updated_at": 1798175170.881,
-    "updated_at_utc": "2026-12-25T05:06:10.880Z",
-    "sequence": 5
+    "state": "dead",
+    "died_at": 1798175400.169,
+    "died_at_utc": "2026-12-25T05:10:00.169Z",
+    "updated_at": 1798175401.629,
+    "updated_at_utc": "2026-12-25T05:10:01.628Z",
+    "sequence": 6
   },
   "Mystery of Antiquity": {
     "name": "Mystery of Antiquity",
