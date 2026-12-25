@@ -42,13 +42,13 @@
   "Shadow Doll": {
     "name": "Shadow Doll",
     "boss_id": 0,
-    "respawn_seconds": 320015,
+    "respawn_seconds": 320017,
     "state": "dead",
     "died_at": 1797965978.846,
     "died_at_utc": "2026-12-22T18:59:38.846Z",
-    "updated_at": 1797965981.504,
-    "updated_at_utc": "2026-12-22T18:59:41.503Z",
-    "sequence": 4
+    "updated_at": 1798175179.919,
+    "updated_at_utc": "2026-12-25T05:06:19.918Z",
+    "sequence": 5
   },
   "Sonic Oppressor": {
     "name": "Sonic Oppressor",
