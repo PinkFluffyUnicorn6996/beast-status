@@ -1,39 +1,39 @@
 ================================================================
   The Huge Beast(Огромный зверь)
 ================================================================
-The Huge Beast(Огромный зверь) was killed on 12/26 01:27:20 GMT+3. Expected respawn 12/26 02:27:35 GMT+3.
+The Huge Beast(Огромный зверь) was seen alive on 12/26 02:27:37 GMT+3. Last recorded kill 12/26 01:27:20 GMT+3.
 
 ================================================================
   Alphaleus(Альфа) at 166 429
 ================================================================
-Alphaleus(Альфа) was killed on 12/24 07:11:04 GMT+3. Expected respawn 12/27 15:44:42 GMT+3.
+Alphaleus(Альфа): server restart at 12/25 08:06:03 GMT+3. Expected respawn 12/28 16:39:41 GMT+3.
 
 ================================================================
   Dipter(Крылатый воин) at 440 752
 ================================================================
-Dipter(Крылатый воин) was killed on 12/25 08:10:00 GMT+3. Expected respawn 12/28 19:30:18 GMT+3.
+Dipter(Крылатый воин) was killed on 12/25 08:10:00 GMT+3. Expected respawn 12/28 19:30:17 GMT+3.
 
 ================================================================
   Mystery of Antiquity (Загадка) at 320 953
 ================================================================
-Mystery of Antiquity (Загадка) was killed on 12/22 22:00:32 GMT+3. Expected respawn 12/26 17:40:50 GMT+3.
+Mystery of Antiquity (Загадка): server restart at 12/25 08:06:03 GMT+3. Expected respawn 12/29 03:46:20 GMT+3.
 
 ================================================================
   Harpy Wraith(Дух вдовы) at 260 823
 ================================================================
-Harpy Wraith(Дух вдовы) was killed on 12/23 01:42:29 GMT+3. Expected respawn 12/30 17:03:15 GMT+3.
+Harpy Wraith(Дух вдовы): server restart at 12/25 08:06:03 GMT+3. Expected respawn 01/01 23:26:48 GMT+3.
 
 ================================================================
   Shadow Doll(Тень умершего) at 661 524
 ================================================================
-Shadow Doll(Тень умершего) was killed on 12/22 21:59:38 GMT+3. Expected respawn 12/26 14:53:16 GMT+3.
+Shadow Doll(Тень умершего): server restart at 12/25 08:06:03 GMT+3. Expected respawn 12/29 00:59:40 GMT+3.
 
 ================================================================
   Sonic Oppressor(Обеан) at 553 438
 ================================================================
-Sonic Oppressor(Обеан) was killed on 12/24 01:53:12 GMT+3. Expected respawn 12/28 03:06:50 GMT+3.
+Sonic Oppressor(Обеан): server restart at 12/25 08:06:03 GMT+3. Expected respawn 12/29 09:19:41 GMT+3.
 
 ================================================================
   Sword Tamer(Стальной меч) at 488 571
 ================================================================
-Sword Tamer(Стальной меч) was killed on 12/24 10:07:49 GMT+3. Expected respawn 12/28 14:08:07 GMT+3.
+Sword Tamer(Стальной меч): server restart at 12/25 08:06:03 GMT+3. Expected respawn 12/29 12:06:21 GMT+3.
