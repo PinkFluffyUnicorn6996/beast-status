@@ -1,7 +1,7 @@
 ================================================================
   The Huge Beast(Огромный зверь)
 ================================================================
-The Huge Beast(Огромный зверь): server restart at 12/25 08:06:03 GMT+3. Expected respawn 12/25 09:06:18 GMT+3.
+The Huge Beast(Огромный зверь) was seen alive on 12/25 08:06:04 GMT+3. Last recorded kill 12/25 06:24:26 GMT+3.
 
 ================================================================
   Alphaleus(Альфа) at 166 429
@@ -11,7 +11,7 @@ Alphaleus(Альфа): server restart at 12/25 08:06:03 GMT+3. Expected respawn 
 ================================================================
   Dipter(Крылатый воин) at 440 752
 ================================================================
-Dipter(Крылатый воин): server restart at 12/25 08:06:03 GMT+3. Expected respawn 12/28 19:26:20 GMT+3.
+Dipter(Крылатый воин) returned on 12/25 08:06:03 GMT+3 at 440 752. Last recorded kill 12/21 20:45:47 GMT+3. Measured respawn interval 83 hours and 20 minutes and 16 seconds.
 
 ================================================================
   Mystery of Antiquity (Загадка) at 320 953
