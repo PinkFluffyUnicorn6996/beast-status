@@ -26,7 +26,7 @@ Harpy Wraith(Дух вдовы) was killed on 12/23 01:42:29 GMT+3. Expected res
 ================================================================
   Shadow Doll(Тень умершего) at 661 524
 ================================================================
-Shadow Doll(Тень умершего) was killed on 12/22 21:59:38 GMT+3. Expected respawn 12/26 14:53:15 GMT+3.
+Shadow Doll(Тень умершего) returned on 12/26 14:53:14 GMT+3 at 661 524. Last recorded kill 12/22 21:59:38 GMT+3. Measured respawn interval 88 hours and 53 minutes and 36 seconds.
 
 ================================================================
   Sonic Oppressor(Обеан) at 553 438
