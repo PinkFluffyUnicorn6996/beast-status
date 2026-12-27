@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "state": "alive",
-  "died_at": null,
-  "died_at_utc": null,
-  "updated_at": 1798345897.902,
-  "updated_at_utc": "2026-12-27T04:31:37.902Z",
-  "sequence": 1980,
+  "state": "dead",
+  "died_at": 1798346294.284,
+  "died_at_utc": "2026-12-27T04:38:14.284Z",
+  "updated_at": 1798346295.854,
+  "updated_at_utc": "2026-12-27T04:38:15.853Z",
+  "sequence": 1981,
   "Alphaleus": {
     "name": "Alphaleus",
     "boss_id": 0,
