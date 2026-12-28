@@ -11,7 +11,7 @@ Alphaleus(Альфа) was killed on 12/27 15:59:42 GMT+3. Expected respawn 12/31
 ================================================================
   Dipter(Крылатый воин) at 440 752
 ================================================================
-Dipter(Крылатый воин) was killed on 12/25 08:10:00 GMT+3. Expected respawn 12/28 19:30:17 GMT+3.
+Dipter(Крылатый воин) returned on 12/28 19:30:16 GMT+3 at 440 752. Last recorded kill 12/25 08:10:00 GMT+3. Measured respawn interval 83 hours and 20 minutes and 17 seconds.
 
 ================================================================
   Mystery of Antiquity (Загадка) at 320 953
