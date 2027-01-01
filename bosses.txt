@@ -31,7 +31,7 @@ Shadow Doll(Тень умершего) was killed on 12/30 07:53:03 GMT+3. Expec
 ================================================================
   Sonic Oppressor(Обеан) at 553 438
 ================================================================
-Sonic Oppressor(Обеан) returned on 01/01 04:32:14 GMT+3 at 553 438. Last recorded kill 12/28 03:18:38 GMT+3. Measured respawn interval 97 hours and 13 minutes and 36 seconds.
+Sonic Oppressor(Обеан) was killed on 01/01 04:40:01 GMT+3. Expected respawn 01/05 05:53:38 GMT+3.
 
 ================================================================
   Sword Tamer(Стальной меч) at 488 571
