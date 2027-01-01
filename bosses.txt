@@ -36,4 +36,4 @@ Sonic Oppressor(Обеан) was killed on 01/01 04:40:01 GMT+3. Expected respawn
 ================================================================
   Sword Tamer(Стальной меч) at 488 571
 ================================================================
-Sword Tamer(Стальной меч) was killed on 12/28 14:11:05 GMT+3. Expected respawn 01/01 18:11:23 GMT+3.
+Sword Tamer(Стальной меч) returned on 01/01 18:11:21 GMT+3 at 488 571. Last recorded kill 12/28 14:11:05 GMT+3. Measured respawn interval 100 hours and 16 seconds.
